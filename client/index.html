@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Collaborative Canvas</h1>
+      <div id="users">Online: <span id="userCount">0</span></div>
+    </header>
+
+    <div class="toolbar">
+      <label>Tool:
+        <select id="tool">
+          <option value="brush">Brush</option>
+          <option value="eraser">Eraser</option>
+        </select>
+      </label>
+
+      <label>Color:
+        <input id="color" type="color" value="#000000" />
+      </label>
+
+      <label>Size:
+        <input id="size" type="range" min="1" max="40" value="4" />
+      </label>
+
+      <button id="undo">Undo</button>
+      <button id="redo">Redo</button>
+    </div>
+
+    <div id="canvasWrap">
+      <canvas id="mainCanvas"></canvas>
+    </div>
+
+    <div id="cursors"></div>
+
+    <footer>
+      <small>Open multiple browser windows to test. Uses Socket.IO (WebSockets).</small>
+    </footer>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="websocket.js"></script>
+  <script src="canvas.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
